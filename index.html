@@ -184,7 +184,7 @@
       Node.js, Vue.js, Vuetify, Neo4j, Docker, Git, Grafana, Postman e Portainer.
     </p>
     <div class="cta">
-      <a class="btn primary" id="cta-casos" href="#experiencia" hidden>Ver casos de causa raiz</a>
+      <a class="btn primary" id="cta-casos" href="#experiencia" hidden>Ver correções de bugs em produção</a>
       <a class="btn" href="#contato">Entrar em contato</a>
     </div>
     <p class="meta">Última atualização: <span id="atualizado">--</span></p>
@@ -262,7 +262,7 @@
   <!-- Esta seção só aparece quando a lista CASOS (no final da página) tiver pelo menos um caso -->
   <section id="experiencia" hidden>
     <p class="eyebrow">03 · Incidentes resolvidos</p>
-    <h2>Casos de causa raiz</h2>
+    <h2>Correções de bugs em produção</h2>
     <div id="casos-lista"></div>
   </section>
 
@@ -308,39 +308,39 @@
   const CASOS = [
     {
       id: 'C-001', data: '11/2025',
-      titulo: 'Boletos pagos não apareciam na consulta dos corretores',
+      titulo: 'Consulta não exibia parte dos registros esperados',
       categoria: 'Back-end', severidade: 'Crítica', status: 'Resolvido',
-      sintoma: 'Parte dos corretores não via alguns boletos na consulta. Já havia um chamado anterior sobre o mesmo tema.',
-      diagnostico: 'Comparei os boletos exibidos com os que faltavam e vi que os ausentes eram boletos já pagos.',
-      causa: 'A consulta não trazia os boletos pagos.',
-      solucao: 'Alteração no código para incluir os boletos pagos na consulta.'
+      sintoma: 'Parte dos usuários não via alguns registros na consulta. Já havia um chamado anterior sobre o mesmo tema.',
+      diagnostico: 'Comparei os registros exibidos com os que faltavam e identifiquei o que os ausentes tinham em comum: todos estavam em um mesmo estado.',
+      causa: 'A consulta deixava de fora os registros nesse estado.',
+      solucao: 'Alteração no código para incluir esses registros na consulta.'
     },
     {
       id: 'C-003', data: '03/2026',
-      titulo: 'Venda atribuída a vendedor indevido após a implantação',
+      titulo: 'Registro atribuído ao responsável errado ao fim de um processo',
       categoria: 'Cadastro e dados', severidade: 'Crítica', status: 'Resolvido',
-      sintoma: 'Depois da implantação de uma proposta, a venda foi atribuída a um vendedor que não deveria recebê-la. Era a segunda ocorrência.',
-      diagnostico: 'Analisei a estrutura comercial da proposta e testei a inclusão de data fim na tela de estrutura, que funcionou normalmente com o perfil do usuário.',
-      causa: 'O vendedor continuava sem data fim na estrutura e, por isso, seguia elegível para receber vendas.',
-      solucao: 'Troca de vendedor feita manualmente e data fim incluída no vendedor indevido. Também esclareci que o nome diferente na tela de consulta vem do nome fantasia cadastrado na estrutura.'
+      sintoma: 'Ao final de um processo, o registro foi atribuído a um responsável que não deveria recebê-lo. Era a segunda ocorrência.',
+      diagnostico: 'Analisei a configuração de responsáveis do registro e testei a atualização dessa configuração, que funcionou normalmente com o perfil do usuário.',
+      causa: 'O responsável indevido continuava sem data de término na configuração e, por isso, seguia elegível para receber registros.',
+      solucao: 'Troca do responsável feita manualmente e data de término incluída na configuração. Também esclareci à área solicitante por que o nome exibido na consulta era diferente do esperado.'
     },
     {
       id: 'C-007', data: '11/2026',
-      titulo: 'Relatório de vendas exibia propostas sem analista',
+      titulo: 'Relatório exibia registros sem o responsável preenchido',
       categoria: 'Back-end', severidade: 'Crítica', status: 'Resolvido',
-      sintoma: 'No relatório de vendas, propostas já implantadas ou canceladas saíam sem analista, embora tivessem passado por análise. No relatório de 11/2026, cerca de 74 propostas apareciam em branco e algumas tinham sido analisadas.',
-      diagnostico: 'Pedi o relatório que retornou os casos, junto com os filtros usados, para reproduzir. Separei os registros em branco em dois grupos: fluxos sem etapa de análise e propostas canceladas por outra tela.',
-      causa: 'O relatório não considerava os logins reservados nas atividades do analista para identificar o responsável pela análise. Os demais registros em branco eram esperados: não havia analista a vincular.',
-      solucao: 'Correção publicada para o relatório passar a considerar os logins reservados nas atividades. Também esclareci à área solicitante os casos em branco que são esperados, onde consultar quem cancelou a proposta e a recomendação de usar períodos menores para o relatório gerar mais rápido.'
+      sintoma: 'Em um relatório, parte dos registros já concluídos ou cancelados saía sem responsável, embora tivesse passado por análise. Em um dos períodos, dezenas de registros apareciam em branco e alguns indevidamente.',
+      diagnostico: 'Pedi o relatório com os casos e os filtros usados para reproduzir. Separei os registros em branco em dois grupos: fluxos sem etapa de análise e registros cancelados por outro caminho.',
+      causa: 'O relatório não considerava uma das fontes de atribuição para identificar o responsável pela análise. Os demais registros em branco eram esperados: não havia responsável a vincular.',
+      solucao: 'Correção publicada para o relatório passar a considerar essa fonte. Também orientei a área solicitante sobre os casos em branco esperados, onde consultar quem cancelou o registro e a recomendação de usar períodos menores para o relatório gerar mais rápido.'
     },
     {
       id: 'C-008', data: '12/2026',
-      titulo: 'CPF impedido de cadastrar por proposta duplicada indevida',
+      titulo: 'Cadastro bloqueado por duplicidade indevida',
       categoria: 'Back-end', severidade: 'Alta', status: 'Resolvido',
-      sintoma: 'Ao cadastrar um CPF na digitação, o sistema informava que ele já possuía proposta e o cadastro não prosseguia.',
-      diagnostico: 'Identifiquei que a consulta de duplicidade tratava como proposta existente os rascunhos de captação ainda sem contrato, o que barrava o CPF indevidamente.',
-      causa: 'A checagem de duplicidade considerava rascunhos de proposta de captação como proposta existente para o mesmo CPF.',
-      solucao: 'Alteração na consulta de duplicidade para desconsiderar rascunhos de captação, publicada em produção por meio de mudança aprovada.'
+      sintoma: 'Ao cadastrar um novo registro, o sistema informava que ele já existia e o cadastro não prosseguia.',
+      diagnostico: 'Identifiquei que a verificação de duplicidade tratava como registro existente rascunhos ainda em andamento, o que barrava o cadastro indevidamente.',
+      causa: 'A verificação de duplicidade considerava os rascunhos de uma origem específica como registros já existentes.',
+      solucao: 'Alteração na verificação de duplicidade para desconsiderar esses rascunhos, publicada em produção por meio de mudança aprovada.'
     }
   ];
 
