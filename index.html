@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e16">
+<title>Edcarlos Palace Junior | Analista de Suporte Sistêmico N2</title>
+<meta name="description" content="Portfólio de Edcarlos Palace Junior, analista de suporte sistêmico N2, com conhecimento em Node.js, Vue.js, Vuetify, Neo4j, Docker, Git, Grafana, Postman e Portainer.">
+<style>
+  :root {
+    color-scheme: dark;
+    /* Fundo azul-petróleo quase preto, superfícies em degraus e verde "operacional" como cor de marca */
+    --bg: #0a0e16;
+    --surface: #111826;
+    --surface-2: #172033;
+    --border: #243047;
+    --border-strong: #34425c;
+    --text: #eef2f7;
+    --text-2: #aab5c6;
+    --text-3: #8e9ab0;
+    --ok: #34d399;
+    --ok-bg: rgba(52, 211, 153, .14);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, .14);
+    --info: #8ab8ff;
+    --info-bg: rgba(138, 184, 255, .14);
+    --on-ok: #04120c;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: radial-gradient(900px 420px at 50% -120px, rgba(52, 211, 153, .10), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font: 16px/1.65 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--info); }
+  :focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--ok); color: var(--on-ok); padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* ---------- Cabeçalho ---------- */
+  header.top { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); background: rgba(10, 14, 22, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 650; letter-spacing: -.01em; text-decoration: none; color: var(--text); }
+  .brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px var(--ok-bg); flex: none; }
+  nav { display: flex; gap: 4px; font-size: 14px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--text-2); text-decoration: none; transition: color .18s, background-color .18s; }
+  nav a:hover { color: var(--text); background: var(--surface-2); }
+  nav a[aria-current="true"] { color: var(--ok); background: var(--ok-bg); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 56px 0 16px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  h1 { font-family: var(--font-display); font-size: clamp(32px, 6vw, 52px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 10px; font-weight: 700; }
+  .role { color: var(--ok); font-family: var(--mono); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 18px; }
+  .lead { max-width: 60ch; color: var(--text-2); font-size: 18px; margin: 0 0 26px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
+  .meta { font-family: var(--mono); font-size: 12.5px; color: var(--text-3); margin: 0; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 32px 0 0; padding: 0; list-style: none; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .tile .k { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+  .tile .v { display: block; margin-top: 4px; font-family: var(--font-display); font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+
+  /* ---------- Seções ---------- */
+  section { padding: 48px 0 0; scroll-margin-top: 72px; }
+  .eyebrow { margin: 0 0 6px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ok); }
+  h2 { font-family: var(--font-display); font-size: 26px; line-height: 1.2; letter-spacing: -.02em; font-weight: 650; margin: 0 0 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
+  .prose p { margin: 0 0 14px; color: var(--text-2); max-width: 72ch; }
+  .prose p:last-child { margin-bottom: 0; }
+
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 1; padding: 6px 11px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.info { background: var(--info-bg); color: var(--info); }
+  .pill.ok::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+  .board li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+  .board li span:first-child { color: var(--text); }
+
+  /* ---------- Carrossel de tecnologias ---------- */
+  .tech-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 0 16px; }
+  .marquee { overflow: hidden; padding: 0 24px; }
+  .marquee-track { display: flex; }
+  .marquee-set { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; width: 100%; }
+  .marquee-set img { display: block; flex: none; border-radius: 12px; }
+  .marquee.rodando { padding: 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+  .marquee.rodando .marquee-track { width: max-content; animation: tech-scroll var(--dur, 30s) linear infinite; }
+  .marquee.rodando .marquee-set { flex-wrap: nowrap; justify-content: flex-start; gap: 0; width: auto; }
+  .marquee.rodando .marquee-set img { margin-right: 18px; }
+  .marquee.rodando:hover .marquee-track, .marquee.fora .marquee-track { animation-play-state: paused; }
+  @keyframes tech-scroll { to { transform: translateX(calc(-1 * var(--w))); } }
+  .tech-ctrl { display: flex; justify-content: flex-end; margin: 14px 18px 0; }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: 13.5px; cursor: pointer; transition: color .18s, border-color .18s, background-color .18s; }
+  .btn-ghost:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-2); }
+  .btn-ghost svg { width: 16px; height: 16px; flex: none; }
+
+  /* ---------- Casos ---------- */
+  .caso { position: relative; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--info); border-radius: var(--radius); padding: 22px 24px; }
+  .caso.ok { border-left-color: var(--ok); }
+  .caso.warn { border-left-color: var(--warn); }
+  .caso + .caso { margin-top: 16px; }
+  .caso-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 8px; }
+  .caso-id { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; }
+  .caso-top time { font-family: var(--mono); font-size: 12.5px; color: var(--text-3); }
+  .caso-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .caso h3 { margin: 0 0 16px; font-family: var(--font-display); font-size: 19px; line-height: 1.3; letter-spacing: -.01em; font-weight: 650; }
+  .passos { margin: 0; }
+  .passo { display: grid; grid-template-columns: 124px 1fr; gap: 6px 20px; padding: 12px 0; border-top: 1px solid var(--border); }
+  .passo dt { font-family: var(--mono); font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); padding-top: 3px; }
+  .passo dd { margin: 0; color: var(--text-2); font-size: 15px; max-width: 70ch; }
+  .passo.causa { margin: 0 -12px; padding: 12px; border: 1px solid rgba(52, 211, 153, .35); border-radius: var(--radius-sm); background: var(--ok-bg); }
+  .passo.causa dt { color: var(--ok); }
+  .passo.causa dd { color: var(--text); }
+  .passo.causa + .passo { border-top: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tags span { font-family: var(--mono); font-size: 12px; color: var(--text-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; }
+
+  /* ---------- Botões e contato ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text); text-decoration: none; font-size: 15px; font-weight: 600; transition: background-color .18s, border-color .18s, transform .18s; }
+  .btn:hover { background: var(--surface-2); border-color: var(--text-3); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
+  .btn.primary:hover { background: #5ee0b0; border-color: #5ee0b0; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contato-card { display: flex; flex-direction: column; gap: 18px; }
+  .contato-card p { margin: 0; color: var(--text-2); max-width: 60ch; }
+
+  footer { margin-top: 64px; padding: 26px 0 44px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 13.5px; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    header.top .wrap { flex-wrap: wrap; padding-top: 8px; padding-bottom: 4px; gap: 0 12px; }
+    nav { width: 100%; overflow-x: auto; margin: 0 -6px; padding-bottom: 4px; }
+    .hero { padding-top: 36px; }
+    .lead { font-size: 17px; }
+    .card, .caso { padding: 18px; }
+    .caso-pills { margin-left: 0; }
+    .passo { grid-template-columns: 1fr; gap: 2px; }
+    .passo.causa { margin: 0 -8px; padding: 12px 8px; }
+    .cta .btn, .contact .btn { flex: 1 1 100%; }
+    .tech-ctrl { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Edcarlos Palace Junior</a>
+    <nav aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#experiencia" id="nav-experiencia" hidden>Casos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="inicio" tabindex="-1">
+  <span id="conteudo"></span>
+
+  <div class="hero">
+    <!-- EDITE: nome, cargo e resumo -->
+    <h1>Edcarlos Palace Junior</h1>
+    <p class="role">Analista de Suporte Sistêmico N2</p>
+    <p class="lead">
+      Atuo na investigação e na resolução de incidentes e tenho conhecimento em
+      Node.js, Vue.js, Vuetify, Neo4j, Docker, Git, Grafana, Postman e Portainer.
+    </p>
+    <div class="cta">
+      <a class="btn primary" id="cta-casos" href="#experiencia" hidden>Ver casos de causa raiz</a>
+      <a class="btn" href="#contato">Entrar em contato</a>
+    </div>
+    <p class="meta">Última atualização: <span id="atualizado">--</span></p>
+
+    <ul class="tiles" aria-label="Resumo">
+      <li class="tile"><span class="k">Casos documentados</span><span class="v" id="stat-casos">--</span></li>
+      <li class="tile"><span class="k">Atuação</span><span class="v">Suporte N1 e N2</span></li>
+      <li class="tile"><span class="k">Formação</span><span class="v">Análise e Desenv. de Sistemas · UNICEV</span></li>
+    </ul>
+  </div>
+
+  <section id="sobre">
+    <p class="eyebrow">01 · Perfil</p>
+    <h2>Sobre mim</h2>
+    <!-- EDITE: trajetória profissional, formação, experiência em suporte N2 e interesses de carreira -->
+    <div class="card prose">
+      <p>
+        Sou formado em Análise e Desenvolvimento de Sistemas pela UNICEV e atuo na área de Suporte de TI N1 e N2.
+      </p>
+      <p>
+        Tenho experiência com atendimento a usuários e clientes, acompanhamento de chamados, sustentação de sistemas,
+        monitoramento em tempo real e análise e correção de bugs. No dia a dia, trabalho na identificação e resolução
+        de problemas, buscando entender cada situação e encontrar soluções que atendam às necessidades dos usuários.
+      </p>
+      <p>
+        Gosto de aprender coisas novas, trocar conhecimentos com a equipe e buscar formas de melhorar os processos e o
+        atendimento. Estou sempre buscando evoluir profissionalmente e ampliar meus conhecimentos na área de tecnologia.
+      </p>
+    </div>
+
+    <!-- Áreas de atuação, escritas a partir do próprio texto acima -->
+    <div class="card" style="margin-top:16px">
+      <ul class="board" aria-label="Áreas de atuação">
+        <li><span>Atendimento a usuários e clientes</span><span class="pill ok">Operacional</span></li>
+        <li><span>Acompanhamento de chamados</span><span class="pill ok">Operacional</span></li>
+        <li><span>Sustentação de sistemas</span><span class="pill ok">Operacional</span></li>
+        <li><span>Monitoramento em tempo real</span><span class="pill ok">Operacional</span></li>
+        <li><span>Análise e correção de bugs</span><span class="pill ok">Operacional</span></li>
+        <li><span>Investigação e resolução de incidentes</span><span class="pill ok">Operacional</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <p class="eyebrow">02 · Stack</p>
+    <h2>Linguagens e tecnologias</h2>
+    <!-- EDITE: os ícones ficam em assets/icons (SVG). Para incluir ou trocar, ajuste as imagens abaixo; o loop é montado pelo script no fim da página -->
+    <div class="tech-card">
+      <div class="marquee" id="tech-marquee" aria-label="Tecnologias com as quais tenho experiência">
+        <div class="marquee-track" id="tech-track">
+          <div class="marquee-set" id="tech-set">
+            <img src="assets/icons/nodejs.svg" alt="Node.js" title="Node.js" width="48" height="48">
+            <img src="assets/icons/vue.svg" alt="Vue.js" title="Vue.js" width="48" height="48">
+            <img src="assets/icons/vuetify.svg" alt="Vuetify" title="Vuetify" width="48" height="48">
+            <img src="assets/icons/docker.svg" alt="Docker" title="Docker" width="48" height="48">
+            <img src="assets/icons/git.svg" alt="Git" title="Git" width="48" height="48">
+            <img src="assets/icons/github.svg" alt="GitHub" title="GitHub" width="48" height="48">
+            <img src="assets/icons/vscode.svg" alt="VS Code" title="VS Code" width="48" height="48">
+            <img src="assets/icons/grafana.svg" alt="Grafana" title="Grafana" width="48" height="48">
+            <img src="assets/icons/postman.svg" alt="Postman" title="Postman" width="48" height="48">
+            <img src="assets/icons/neo4j.svg" alt="Neo4j" title="Neo4j" height="28">
+            <img src="assets/icons/portainer.svg" alt="Portainer" title="Portainer" height="28">
+          </div>
+        </div>
+      </div>
+      <div class="tech-ctrl">
+        <button type="button" id="tech-toggle" class="btn-ghost">
+          <svg id="tech-icone" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+          <span id="tech-toggle-txt">Pausar animação</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Esta seção só aparece quando a lista CASOS (no final da página) tiver pelo menos um caso -->
+  <section id="experiencia" hidden>
+    <p class="eyebrow">03 · Incidentes resolvidos</p>
+    <h2>Casos de causa raiz</h2>
+    <div id="casos-lista"></div>
+  </section>
+
+  <section id="contato">
+    <p class="eyebrow">04 · Contato</p>
+    <h2>Contato</h2>
+    <!-- EDITE: substitua os links pelos seus -->
+    <div class="card contato-card">
+      <p>Vamos conversar sobre suporte, sustentação de sistemas ou novas oportunidades.</p>
+      <div class="contact">
+        <a class="btn primary" href="mailto:edcarlosjr2020@gmail.com">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.8"/><path d="m2.4 4.4 5.6 4.4 5.6-4.4"/></svg>
+          E-mail
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/edcarlos-palace-5692aa295" rel="noopener">
+          LinkedIn
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9 2h5v5M14 2 7.5 8.5"/></svg>
+        </a>
+        <a class="btn" href="https://github.com/ed-palace" rel="noopener">
+          GitHub
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9 2h5v5M14 2 7.5 8.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Feito com HTML, CSS e JavaScript puros. Casos e dados apresentados são genéricos ou anonimizados.</div>
+</footer>
+
+<script>
+  document.getElementById('atualizado').textContent =
+    new Date(document.lastModified).toLocaleDateString('pt-BR');
+
+  // EDITE: um objeto por caso, com as mesmas colunas da planilha casos_causa_raiz.xlsx.
+  // Texto genérico e anonimizado: sem clientes, sistemas internos, URLs, logs ou dados pessoais.
+  // Modelo (copie, cole dentro da lista e preencha):
+  // { id: 'C-001', data: '03/2026', titulo: '', categoria: '', severidade: '', sintoma: '',
+  //   diagnostico: '', causa: '', solucao: '', prevencao: '', ferramentas: '', claude: '',
+  //   tempo: 0, status: 'Resolvido' }
+  const CASOS = [
+    {
+      id: 'C-001', data: '11/2025',
+      titulo: 'Boletos pagos não apareciam na consulta dos corretores',
+      categoria: 'Back-end', severidade: 'Crítica', status: 'Resolvido',
+      sintoma: 'Parte dos corretores não via alguns boletos na consulta. Já havia um chamado anterior sobre o mesmo tema.',
+      diagnostico: 'Comparei os boletos exibidos com os que faltavam e vi que os ausentes eram boletos já pagos.',
+      causa: 'A consulta não trazia os boletos pagos.',
+      solucao: 'Alteração no código para incluir os boletos pagos na consulta.'
+    },
+    {
+      id: 'C-003', data: '03/2026',
+      titulo: 'Venda atribuída a vendedor indevido após a implantação',
+      categoria: 'Cadastro e dados', severidade: 'Crítica', status: 'Resolvido',
+      sintoma: 'Depois da implantação de uma proposta, a venda foi atribuída a um vendedor que não deveria recebê-la. Era a segunda ocorrência.',
+      diagnostico: 'Analisei a estrutura comercial da proposta e testei a inclusão de data fim na tela de estrutura, que funcionou normalmente com o perfil do usuário.',
+      causa: 'O vendedor continuava sem data fim na estrutura e, por isso, seguia elegível para receber vendas.',
+      solucao: 'Troca de vendedor feita manualmente e data fim incluída no vendedor indevido. Também esclareci que o nome diferente na tela de consulta vem do nome fantasia cadastrado na estrutura.'
+    },
+    {
+      id: 'C-007', data: '11/2026',
+      titulo: 'Relatório de vendas exibia propostas sem analista',
+      categoria: 'Back-end', severidade: 'Crítica', status: 'Resolvido',
+      sintoma: 'No relatório de vendas, propostas já implantadas ou canceladas saíam sem analista, embora tivessem passado por análise. No relatório de 11/2026, cerca de 74 propostas apareciam em branco e algumas tinham sido analisadas.',
+      diagnostico: 'Pedi o relatório que retornou os casos, junto com os filtros usados, para reproduzir. Separei os registros em branco em dois grupos: fluxos sem etapa de análise e propostas canceladas por outra tela.',
+      causa: 'O relatório não considerava os logins reservados nas atividades do analista para identificar o responsável pela análise. Os demais registros em branco eram esperados: não havia analista a vincular.',
+      solucao: 'Correção publicada para o relatório passar a considerar os logins reservados nas atividades. Também esclareci à área solicitante os casos em branco que são esperados, onde consultar quem cancelou a proposta e a recomendação de usar períodos menores para o relatório gerar mais rápido.'
+    },
+    {
+      id: 'C-008', data: '12/2026',
+      titulo: 'CPF impedido de cadastrar por proposta duplicada indevida',
+      categoria: 'Back-end', severidade: 'Alta', status: 'Resolvido',
+      sintoma: 'Ao cadastrar um CPF na digitação, o sistema informava que ele já possuía proposta e o cadastro não prosseguia.',
+      diagnostico: 'Identifiquei que a consulta de duplicidade tratava como proposta existente os rascunhos de captação ainda sem contrato, o que barrava o CPF indevidamente.',
+      causa: 'A checagem de duplicidade considerava rascunhos de proposta de captação como proposta existente para o mesmo CPF.',
+      solucao: 'Alteração na consulta de duplicidade para desconsiderar rascunhos de captação, publicada em produção por meio de mudança aprovada.'
+    }
+  ];
+
+  function renderCasos(lista) {
+    const secao = document.getElementById('experiencia');
+    const alvo = document.getElementById('casos-lista');
+    const nav = document.getElementById('nav-experiencia');
+    const cta = document.getElementById('cta-casos');
+    alvo.replaceChildren();
+    secao.hidden = nav.hidden = cta.hidden = lista.length === 0;
+    document.getElementById('stat-casos').textContent = lista.length;
+
+    const el = (tag, cls, texto) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    };
+    const sevCls = { 'Baixa': 'info', 'Média': 'info', 'Alta': 'warn', 'Crítica': 'warn' };
+    const stCls = { 'Resolvido': 'ok', 'Mitigado': 'warn', 'Em análise': 'info' };
+
+    lista.forEach(c => {
+      const card = el('article', 'caso ' + (stCls[c.status] || 'info'));
+
+      const topo = el('div', 'caso-top');
+      topo.append(el('span', 'caso-id', c.id));
+      const quando = [c.data, c.tempo ? c.tempo + ' min' : ''].filter(Boolean).join(' · ');
+      if (quando) topo.append(el('time', '', quando));
+      const pills = el('div', 'caso-pills');
+      [[c.categoria, 'info'], [c.severidade, sevCls[c.severidade]], [c.status, stCls[c.status]]]
+        .forEach(([t, k]) => { if (t) pills.append(el('span', 'pill ' + (k || 'info'), t)); });
+      topo.append(pills);
+      card.append(topo);
+      card.append(el('h3', '', c.titulo));
+
+      const passos = [['Sintoma', c.sintoma], ['Diagnóstico', c.diagnostico], ['Causa raiz', c.causa],
+                      ['Solução', c.solucao], ['Prevenção', c.prevencao], ['Apoio do Claude', c.claude]];
+      const dl = el('dl', 'passos');
+      passos.forEach(([rotulo, texto]) => {
+        if (!texto) return;
+        const linha = el('div', 'passo' + (rotulo === 'Causa raiz' ? ' causa' : ''));
+        linha.append(el('dt', '', rotulo), el('dd', '', texto));
+        dl.append(linha);
+      });
+      card.append(dl);
+
+      if (c.ferramentas) {
+        const tags = el('div', 'tags');
+        c.ferramentas.split(',').map(s => s.trim()).filter(Boolean)
+          .forEach(f => tags.append(el('span', '', f)));
+        card.append(tags);
+      }
+      alvo.append(card);
+    });
+  }
+  renderCasos(CASOS);
+
+  // Carrossel de tecnologias em loop: clona a fileira o bastante para cobrir a largura e desliza em velocidade constante.
+  (function () {
+    const marquee = document.getElementById('tech-marquee');
+    const track = document.getElementById('tech-track');
+    const set = document.getElementById('tech-set');
+    const botao = document.getElementById('tech-toggle');
+    const texto = document.getElementById('tech-toggle-txt');
+    const icone = document.getElementById('tech-icone');
+    const ICONE_PAUSA = '<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>';
+    const ICONE_PLAY = '<path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5z"/>';
+    const VELOCIDADE = 40; // pixels por segundo
+    // Começa sempre animado; o botão "Pausar animação" deixa o visitante parar o movimento.
+    let ativo = true;
+    let agendado = false;
+
+    function montar() {
+      agendado = false;
+      track.querySelectorAll('[data-clone]').forEach(n => n.remove());
+      texto.textContent = ativo ? 'Pausar animação' : 'Animar tecnologias';
+      icone.innerHTML = ativo ? ICONE_PAUSA : ICONE_PLAY;
+      if (!ativo) { marquee.classList.remove('rodando'); return; }
+      marquee.classList.add('rodando');
+      const w = set.getBoundingClientRect().width;
+      if (!w) return;
+      const copias = Math.ceil(marquee.clientWidth / w) + 1;
+      for (let i = 0; i < copias; i++) {
+        const clone = set.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.dataset.clone = '';
+        clone.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('title'); });
+        track.append(clone);
+      }
+      marquee.style.setProperty('--w', w + 'px');
+      marquee.style.setProperty('--dur', (w / VELOCIDADE) + 's');
+    }
+    function agendar() {
+      if (agendado) return;
+      agendado = true;
+      setTimeout(montar, 0); // setTimeout também roda com a aba em segundo plano; requestAnimationFrame não
+    }
+
+    window.addEventListener('load', agendar);
+    window.addEventListener('resize', agendar);
+    botao.addEventListener('click', () => { ativo = !ativo; agendar(); });
+    set.querySelectorAll('img').forEach(img => img.addEventListener('load', agendar));
+    agendar();
+
+    // Economiza processamento: pausa o loop quando o carrossel sai da tela.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => marquee.classList.toggle('fora', !e.isIntersecting)).observe(marquee);
+    }
+  })();
+
+  // Destaca no menu a seção que está na tela.
+  (function () {
+    const links = [...document.querySelectorAll('nav a[href^="#"]')];
+    const itens = links.map(a => ({ a, s: document.getElementById(a.getAttribute('href').slice(1)) })).filter(i => i.s);
+    function atualizar() {
+      const noFim = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      let atual = null;
+      itens.forEach(i => {
+        if (i.s.hidden) return;
+        if (i.s.getBoundingClientRect().top <= window.innerHeight * 0.35) atual = i;
+      });
+      if (noFim) atual = [...itens].reverse().find(i => !i.s.hidden) || atual;
+      links.forEach(a => a.toggleAttribute('aria-current', !!atual && a === atual.a));
+      if (atual) atual.a.setAttribute('aria-current', 'true');
+    }
+    window.addEventListener('scroll', atualizar, { passive: true });
+    window.addEventListener('resize', atualizar);
+    window.addEventListener('load', atualizar);
+    atualizar();
+  })();
+</script>
+</body>
+</html>
